@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>Painel Admin</title>
+
+<style>
+
+body {
+    font-family: Arial;
+    text-align: center;
+    padding-top: 50px;
+}
+
+button {
+    font-size: 30px;
+    padding: 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Painel Admin</h1>
+
+<button onclick="adicionar(10)">+2 moedas</button>
+<button onclick="adicionar(50)">+10 moedas</button>
+<button onclick="adicionar(500)">+100 moedas</button>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+const socket = io();
+
+function adicionar(segundos) {
+    socket.emit("adicionarTempo", segundos);
+}
+
+</script>
+
+</body>
+
+</html>
